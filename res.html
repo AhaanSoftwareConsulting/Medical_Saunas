@@ -1,186 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedicalSaunas</title>
-
-  <!-- Font (Optional but recommended) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="./dist/output.css">
-  <link rel="stylesheet" href="./src/input.css">
-
-</head>
-
-<body>
-  <!-- TOP ANNOUNCEMENT BAR -->
-  <div class="w-full bg-[#0196DA] text-white text-sm">
-    <div class="px-[50px] mx-auto py-2.5 flex flex-col md:flex-row justify-between items-center">
-      <p class="text-center md:text-left font-arialtext-base font-medium">The
-        <span class="font-semibold text-xl"> ONLY</span>
-        sauna company developed by 48 doctors.
-      </p>
-      <div class="flex items-center gap-6 mt-2 md:mt-0 text-xs sm:text-sm">
-        <p class="font-arialtext-base font-medium">Sales
-          <span class="font-semibold text-xl">(818) 408-4950</span>
-        </p>
-        <p class="font-arialtext-base font-medium">Support
-          <span class="font-semibold text-xl">(818) 962-0774</span>
-        </p>
-        <div class="flex items-center gap-1">
-          <a href="javascript:void(0)" onclick="openCart()"><img src="./images/cart.png" alt=""></a>
-          <span
-            class="absolute top-2 right-10 bg-transparent text-white text-xs w-4 h-4 flex items-center justify-center rounded-full">0</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <header class="w-full bg-black text-white">
-    <div class="px-[50px] mx-auto gap-[122px] flex items-center justify-between">
-
-      <!-- Logo -->
-      <div class="pt-[5px] pb-[8px] items-center w-[269px] h-[55px]">
-        <img src="./images/logo.png" alt="" class="">
-      </div>
-
-      <!-- Desktop Menu -->
-      <nav class=" hidden lg:flex gap-1 text-[11px]">
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Home</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Medical Saunas™</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Traditional Saunas™</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Outdoor Saunas</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Commercial Saunas</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Custom Saunas</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Cold Plunge</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Research</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Our Story</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Reviews</a>
-        <a href="#" class="hover:text-[#0196DA] font-arial px-[5px] py-[26px]">Contact Us</a>
-      </nav>
-
-      <!-- Mobile Menu Button -->
-      <button class="lg:hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-  </header>
-  <!-- Overlay -->
-<div id="overlay"
-     class="fixed inset-0 bg-black/50 opacity-0 invisible transition-all duration-300 z-40">
-</div>
-
-<!-- Off Canvas Menu -->
-<div id="offCanvas"
-     class="fixed top-0 right-0 h-full w-[300px] bg-black text-white
-            transform translate-x-full transition-transform duration-300
-            z-50 p-6 flex flex-col">
-
-  <!-- Close Button -->
-  <button id="closeMenu" class="self-end mb-8">
-    ✕
-  </button>
-
-  <!-- Menu Links -->
-  <nav class="flex flex-col gap-5 text-[15px]">
-    <a href="#" class="hover:text-[#0196DA]">Home</a>
-    <a href="#" class="hover:text-[#0196DA]">Medical Saunas™</a>
-    <a href="#" class="hover:text-[#0196DA]">Traditional Saunas™</a>
-    <a href="#" class="hover:text-[#0196DA]">Outdoor Saunas</a>
-    <a href="#" class="hover:text-[#0196DA]">Commercial Saunas</a>
-    <a href="#" class="hover:text-[#0196DA]">Custom Saunas</a>
-    <a href="#" class="hover:text-[#0196DA]">Cold Plunge</a>
-    <a href="#" class="hover:text-[#0196DA]">Research</a>
-    <a href="#" class="hover:text-[#0196DA]">Our Story</a>
-    <a href="#" class="hover:text-[#0196DA]">Reviews</a>
-    <a href="#" class="hover:text-[#0196DA]">Contact Us</a>
-  </nav>
-
-</div>
-  <!-- CART OVERLAY -->
-    <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="closeCart()">
-    </div>
-
-    <!-- CART DRAWER -->
-    <div id="cartDrawer"
-        class="fixed top-0 right-0 w-[380px] h-full bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-
-        <!-- HEADER -->
-        <div class="flex items-center justify-between p-5 border-b">
-            <h3 class="text-lg font-bold">Your Cart</h3>
-            <button onclick="closeCart()">✕</button>
-        </div>
-
-        <!-- ITEMS -->
-        <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
-
-        <!-- FOOTER -->
-        <div class="p-5 border-t">
-            <div class="flex justify-between font-bold mb-4">
-                <span>Total</span>
-                <span id="cartTotal">$0</span>
-            </div>
-            <button class="w-full bg-[#1A1817] text-white py-3 rounded-md">
-                Checkout
-            </button>
-        </div>
-    </div>
-
-  <section class="px-[179px] mx-auto bg-[#1F5D8C] text-white text-xs sm:text-sm">
-    <div class=" grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[19px]">
-
-      <!-- Item 1 -->
-      <div class="flex items-center gap-3 px-4 py-2 border-r border-white/10">
-        <img src="./images/icon1.png" alt="">
-        <p class="text-[14px] font-arial">The only company that's
-          Recommended by
-          48+ MDs.</p>
-      </div>
-
-      <!-- Item 2 -->
-      <div class="flex items-center gap-3 px-4 py-2 border-r border-white/10">
-        <img src="./images/icon2.png" alt="">
-        <p class="text-[14px] font-arial">More than
-          50%
-          OFF</p>
-      </div>
-
-      <!-- Item 3 -->
-      <div class="flex items-center gap-3 px-4 py-2 border-r border-white/10">
-        <img src="./images/icon3.png" alt="">
-        <p class="text-[14px] font-arial">Early Bird Special:
-          The earlier you buy,
-          the more you save.</p>
-      </div>
-
-      <!-- Item 4 -->
-      <div class="flex items-center gap-3 px-4 py-2 border-r border-white/10">
-        <img src="./images/icon4.png" alt="">
-        <p class="text-[14px] font-arial">Open 18 Hours
-          a Day,
-          7 Days a Week.</p>
-      </div>
-
-      <!-- Item 5 -->
-      <div class="flex items-center gap-3 px-4 py-2 ">
-        <img src="./images/icon5.png" alt="">
-        <p class="text-[14px] font-arial">Don't Wait, Call Now
-          <span class="font-bold text-[#FFFF00]">(818) 514-7708</span>
-          We're here to help.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
   <section class="bg-white py-10">
     <div class="px-[100px] mx-auto ">
 
@@ -195,55 +12,52 @@
             <img src="./images/icyhot.png" alt="" class="w-[500px] mx-auto justify-center">
           </div>
 
-         <!-- Product Image Section -->
-<div class="max-w-[900px] mx-auto">
+          <!-- Product Image Section -->
+          <div class="max-w-[900px] mx-auto">
 
-  <!-- Main Product Image -->
-  <div class="bg-white flex items-center justify-center">
-    <img 
-      id="mainImage"
-      src="./images/image1.png" 
-      class="w-full max-w-[885px] object-contain transition duration-300"
-      alt="Hot Spring Product">
-  </div>
+            <!-- Main Product Image -->
+            <div class="bg-white flex items-center justify-center">
+              <img id="mainImage" src="./images/image1.png"
+                class="w-full max-w-[885px] object-contain transition duration-300" alt="Hot Spring Product">
+            </div>
 
-  <!-- Thumbnail Slider -->
-  <div class="flex gap-3 mt-4 overflow-x-auto pb-2 mx-auto justify-center">
-    
-    <img src="./images/image1.png"
-      class="thumb w-[60px] h-[50px] object-cover border-2 border-[#889999] rounded cursor-pointer"
-      onclick="changeImage(this)">
+            <!-- Thumbnail Slider -->
+            <div class="flex gap-3 mt-4 overflow-x-auto pb-2 mx-auto justify-center">
 
-    <img src="./images/image2.png"
-      class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
-      onclick="changeImage(this)">
+              <img src="./images/image1.png"
+                class="thumb w-[60px] h-[50px] object-cover border-2 border-[#889999] rounded cursor-pointer"
+                onclick="changeImage(this)">
 
-    <img src="./images/image3.png"
-      class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
-      onclick="changeImage(this)">
+              <img src="./images/image2.png"
+                class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
+                onclick="changeImage(this)">
 
-    <img src="./images/image4.png"
-      class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
-      onclick="changeImage(this)">
+              <img src="./images/image3.png"
+                class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
+                onclick="changeImage(this)">
 
-    <img src="./images/image5.png"
-      class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
-      onclick="changeImage(this)">
+              <img src="./images/image4.png"
+                class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
+                onclick="changeImage(this)">
 
-    <img src="./images/image6.png"
-      class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
-      onclick="changeImage(this)">
+              <img src="./images/image5.png"
+                class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
+                onclick="changeImage(this)">
 
-    <img src="./images/image7.png"
-      class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
-      onclick="changeImage(this)">
+              <img src="./images/image6.png"
+                class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
+                onclick="changeImage(this)">
 
-    <img src="./images/image8.png"
-      class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
-      onclick="changeImage(this)">
+              <img src="./images/image7.png"
+                class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
+                onclick="changeImage(this)">
 
-  </div>
-</div>
+              <img src="./images/image8.png"
+                class="thumb w-[60px] h-[50px] object-cover border rounded cursor-pointer hover:border-[#889999]"
+                onclick="changeImage(this)">
+
+            </div>
+          </div>
 
           <!-- Manufactured Section -->
           <div class="mt-10">
@@ -303,7 +117,7 @@
         title: Medical-Hot-Spring,
         price: 18599,
         image: './images/image4.png'
-      })"><img src="./images/button.png"   alt="" class="w-full" ></button>
+      })"><img src="./images/button.png" alt="" class="w-full"></button>
 
 
             <!-- Tick Benefits -->
@@ -466,7 +280,7 @@
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60px] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
             </button>
 
             <button class="text-center" onclick="addToCart({
@@ -474,7 +288,7 @@
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60px] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
             </button>
 
             <button class="text-center" onclick="addToCart({
@@ -482,7 +296,7 @@
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60px] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
             </button>
 
             <button class="text-center" onclick="addToCart({
@@ -490,7 +304,7 @@
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60px] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
             </button>
 
             <button class="text-center" onclick="addToCart({
@@ -498,7 +312,7 @@
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60px] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
             </button>
           </div>
 
@@ -684,23 +498,23 @@
             <div></div>
 
             <div class="text-center">
-              <img src="./images/button.png"   class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png"   class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png"   class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png"   class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png"   class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
             </div>
           </div>
 
@@ -1166,7 +980,9 @@
                 </div>
               </div>
               <p class="text-[16px] leading-[26px] text-[#545454] font-opensans">
-                We installed this unit in our studio six months ago, and it’s become one of our most popular services. Clients appreciate the dual temperature functionality and clean design.<br/> From a business perspective, it’s reliable, efficient, and easy to explain the benefits.
+                We installed this unit in our studio six months ago, and it’s become one of our most popular services.
+                Clients appreciate the dual temperature functionality and clean design.<br /> From a business
+                perspective, it’s reliable, efficient, and easy to explain the benefits.
               </p>
             </div>
 
@@ -1203,296 +1019,254 @@
     </div>
 
   </section>
-   <!-- ================= GALLERY SECTION ================= -->
+  <!-- ================= GALLERY SECTION ================= -->
   <section class=" mx-auto px-[50px] pt-[30px] pb-20 items-start">
     <!-- ================= TOP PRODUCT IMAGES ================= -->
-          <div class="grid grid-cols-5 items-end gap-12 mb-6">
+    <div class="grid grid-cols-5 items-end gap-12 mb-6">
 
-            <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[70px] object-contain">
-            </div>
+      <div class="text-center">
+        <img src="./images/image4.png" class="mx-auto h-[70px] object-contain">
+      </div>
 
-            <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[80px] object-contain">
-            </div>
+      <div class="text-center">
+        <img src="./images/image4.png" class="mx-auto h-[80px] object-contain">
+      </div>
 
-            <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[100px] object-contain">
-            </div>
+      <div class="text-center">
+        <img src="./images/image4.png" class="mx-auto h-[100px] object-contain">
+      </div>
 
-            <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[130px] object-contain">
-            </div>
+      <div class="text-center">
+        <img src="./images/image4.png" class="mx-auto h-[130px] object-contain">
+      </div>
 
-            <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[150px] object-contain">
-            </div>
+      <div class="text-center">
+        <img src="./images/image4.png" class="mx-auto h-[150px] object-contain">
+      </div>
 
-          </div>
+    </div>
 
-          <!-- ================= BUY NOW ROW ================= -->
-          <div class="grid grid-cols-5 gap-[22px] mb-6">
-           
+    <!-- ================= BUY NOW ROW ================= -->
+    <div class="grid grid-cols-5 gap-[22px] mb-6">
 
-            <button class="text-center" onclick="addToCart({
+
+      <button class="text-center" onclick="addToCart({
         title: Medical-Hot-Spring,
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60p x] object-contain">
-            </button>
+        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      </button>
 
-            <button class="text-center"onclick="addToCart({
+      <button class="text-center" onclick="addToCart({
         title: Medical-Hot-Spring,
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60p x] object-contain">
-            </button>
+        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      </button>
 
-            <button class="text-center"onclick="addToCart({
+      <button class="text-center" onclick="addToCart({
         title: Medical-Hot-Spring,
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"  class="mx-auto h-[60p x] object-contain">
-            </button>
+        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      </button>
 
-            <button class="text-center"onclick="addToCart({
+      <button class="text-center" onclick="addToCart({
         title: Medical-Hot-Spring,
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60p x] object-contain">
-            </button>
+        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      </button>
 
-            <button class="text-center" onclick="addToCart({
+      <button class="text-center" onclick="addToCart({
         title: Medical-Hot-Spring,
         price: 18599,
         image: './images/image4.png'
       })">
-              <img src="./images/button.png"   class="mx-auto h-[60p x] object-contain">
-            </button>
-          </div>
+        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      </button>
+    </div>
   </section>
 
- <!-- ================= NEWSLETTER + FOOTER ================= -->
-<section class="bg-black text-white">
+  <!-- ================= NEWSLETTER + FOOTER ================= -->
+  <section class="bg-black text-white">
 
-  <!-- ================= NEWSLETTER ================= -->
+    <!-- ================= NEWSLETTER ================= -->
 
     <div class=" mx-auto px-6 lg:px-[50px] pt-[30px] ">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-[30px] border-b border-[#4080C5]">
-      <!-- Newsletter Text -->
-      <p class="text-xl font-arial font-bold leading-[28px] text-[#545454] px-[50px]">
-        Be the first to know about new products, exciting upgrades<br/>
-        and promotions.
-      </p>
-       
-      <!-- Newsletter Form -->
-      <div class="flex w-full md:w-auto">
-        <input 
-          type="email"
-          placeholder="Your Email Address"
-          class="w-full md:w-[350px] bg-[#1c1c1c] text-white placeholder-[#888] 
+      <div
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-[30px] border-b border-[#4080C5]">
+        <!-- Newsletter Text -->
+        <p class="text-xl font-arial font-bold leading-[28px] text-[#545454] px-[50px]">
+          Be the first to know about new products, exciting upgrades<br />
+          and promotions.
+        </p>
+
+        <!-- Newsletter Form -->
+        <div class="flex w-full md:w-auto">
+          <input type="email" placeholder="Your Email Address" class="w-full md:w-[350px] bg-[#1c1c1c] text-white placeholder-[#888] 
                  px-5 py-3 rounded-l-md focus:outline-none">
 
-        <button 
-          class="bg-[#1c1c1c] px-1 flex items-center pt-4 justify-center rounded-r-md transition">
-          <img src="./images/subscribe.png" alt="">
-        </button>
+          <button class="bg-[#1c1c1c] px-1 flex items-center pt-4 justify-center rounded-r-md transition">
+            <img src="./images/subscribe.png" alt="">
+          </button>
+        </div>
       </div>
-    </div>       
     </div>
- 
 
 
-  <!-- ================= FOOTER ================= -->
-  <div class="mx-auto px-6 lg:px-[50px] py-20">
 
-    <!-- 6 Column Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-[20px] mx-auto">
+    <!-- ================= FOOTER ================= -->
+    <div class="mx-auto px-6 lg:px-[50px] py-20">
 
-      <!-- Column 1 -->
-      <div class="text-center lg:text-left">
-        <img src="./images/logo.png"
-             class="w-[277px] mx-auto lg:mx-0 mb-6"
-             alt="MedicalSaunas">
+      <!-- 6 Column Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-[20px] mx-auto">
 
-        <!-- Social Icons -->
-        <div class="flex justify-center lg:justify-start gap-3 mb-6">
-           <img src="./images/cam.jpg" class="w-10 h-10" />
-           <img src="./images/utube.png" class="w-10 h-10" />
-           <img src="./images/fb.jpg" class="w-8 h-8" />
-           <img src="./images/tik.png" class="w-10 h-10" />
-        </div>
+        <!-- Column 1 -->
+        <div class="text-center lg:text-left">
+          <img src="./images/logo.png" class="w-[277px] mx-auto lg:mx-0 mb-6" alt="MedicalSaunas">
 
-        <p class="font-bold text-[16px] leading-[23px]">
-          MedicalSaunas.com
-        </p>
-
-        <p class="text-[#A9A9A9] text-[12px] leading-[17px] mt-2">
-          24971 Avenue Stanford, Unit B<br>
-          Santa Clarita, CA 91355
-        </p>
-      </div>
-
-
-      <!-- Column 2 - SHOP -->
-      <div>
-        <h3 class="font-bold text-[16px] mb-4">SHOP</h3>
-        <ul class="space-y-2 text-[12px]">
-          <li>Medical 3™</li>
-          <li>Medical 4™</li>
-          <li>Medical 5™</li>
-          <li>Medical 6™</li>
-          <li>Medical 7™ plus™</li>
-        </ul>
-      </div>
-
-
-      <!-- Column 3 -->
-      <div>
-        <ul class="space-y-3 text-[14px]">
-          <li>Custom Saunas</li>
-          <li>Traditional Saunas</li>
-          <li>Outdoor Saunas</li>
-          <li>Commercial Saunas</li>
-          <li>Cold Plunges</li>
-        </ul>
-      </div>
-
-
-      <!-- Column 4 - DISCOUNTS -->
-      <div>
-        <h3 class="font-bold text-[16px] mb-4">DISCOUNTS</h3>
-        <ul class="space-y-2 text-[12px]">
-          <li>Doctors</li>
-          <li>Celebrities</li>
-          <li>Military</li>
-          <li>Senior</li>
-          <li>Businesses</li>
-          <li>Financing</li>
-        </ul>
-      </div>
-
-
-      <!-- Column 5 - QUICKLINKS -->
-      <div>
-        <h3 class="font-bold text-[16px] mb-4">QUICKLINKS</h3>
-        <ul class="space-y-2 text-[12px]">
-          <li>Financing</li>
-          <li>Refer a Friend</li>
-          <li>Affiliate Partner Program</li>
-          <li>Blog</li>
-          <li>Contact Us</li>
-        </ul>
-      </div>
-
-
-      <!-- Column 6 - CONTACT -->
-      <div class="text-[12px]">
-
-        <!-- Sales -->
-        <div class="mb-6">
-          <div class="flex items-center gap-1 font-bold">
-            <img src="./images/call.png" class="w-5 h-5">
-            Call Us (818) 514-7708
+          <!-- Social Icons -->
+          <div class="flex justify-center lg:justify-start gap-3 mb-6">
+            <img src="./images/cam.jpg" class="w-10 h-10" />
+            <img src="./images/utube.png" class="w-10 h-10" />
+            <img src="./images/fb.jpg" class="w-8 h-8" />
+            <img src="./images/tik.png" class="w-10 h-10" />
           </div>
 
-          <div class="flex items-center gap-1 mt-3 text-[#A9A9A9]">
-            <img src="./images/envelope.png" class="w-5 h-5">
-            sales@medicalbreakthrough.com
-          </div>
-
-          <p class="text-[#A9A9A9] text-[13px] mt-2">
-            Open 5AM - 10:30PM, 18 hours a day.
+          <p class="font-bold text-[16px] leading-[23px]">
+            MedicalSaunas.com
           </p>
-          <p class="text-[#A9A9A9] text-[13px]">
-            365 days a year Open - Call Now
+
+          <p class="text-[#A9A9A9] text-[12px] leading-[17px] mt-2">
+            24971 Avenue Stanford, Unit B<br>
+            Santa Clarita, CA 91355
           </p>
         </div>
 
-        <!-- Tech Support -->
+
+        <!-- Column 2 - SHOP -->
         <div>
-          <h4 class="font-bold text-[16px] mb-2">Tech Support</h4>
+          <h3 class="font-bold text-[16px] mb-4">SHOP</h3>
+          <ul class="space-y-2 text-[12px]">
+            <li>Medical 3™</li>
+            <li>Medical 4™</li>
+            <li>Medical 5™</li>
+            <li>Medical 6™</li>
+            <li>Medical 7™ plus™</li>
+          </ul>
+        </div>
 
-          <div class="flex items-center gap-1 font-bold">
-            <img src="./images/call.png" class="w-5 h-5">
-            Call Us (818) 962-0774
+
+        <!-- Column 3 -->
+        <div>
+          <ul class="space-y-3 text-[14px]">
+            <li>Custom Saunas</li>
+            <li>Traditional Saunas</li>
+            <li>Outdoor Saunas</li>
+            <li>Commercial Saunas</li>
+            <li>Cold Plunges</li>
+          </ul>
+        </div>
+
+
+        <!-- Column 4 - DISCOUNTS -->
+        <div>
+          <h3 class="font-bold text-[16px] mb-4">DISCOUNTS</h3>
+          <ul class="space-y-2 text-[12px]">
+            <li>Doctors</li>
+            <li>Celebrities</li>
+            <li>Military</li>
+            <li>Senior</li>
+            <li>Businesses</li>
+            <li>Financing</li>
+          </ul>
+        </div>
+
+
+        <!-- Column 5 - QUICKLINKS -->
+        <div>
+          <h3 class="font-bold text-[16px] mb-4">QUICKLINKS</h3>
+          <ul class="space-y-2 text-[12px]">
+            <li>Financing</li>
+            <li>Refer a Friend</li>
+            <li>Affiliate Partner Program</li>
+            <li>Blog</li>
+            <li>Contact Us</li>
+          </ul>
+        </div>
+
+
+        <!-- Column 6 - CONTACT -->
+        <div class="text-[12px]">
+
+          <!-- Sales -->
+          <div class="mb-6">
+            <div class="flex items-center gap-1 font-bold">
+              <img src="./images/call.png" class="w-5 h-5">
+              Call Us (818) 514-7708
+            </div>
+
+            <div class="flex items-center gap-1 mt-3 text-[#A9A9A9]">
+              <img src="./images/envelope.png" class="w-5 h-5">
+              sales@medicalbreakthrough.com
+            </div>
+
+            <p class="text-[#A9A9A9] text-[13px] mt-2">
+              Open 5AM - 10:30PM, 18 hours a day.
+            </p>
+            <p class="text-[#A9A9A9] text-[13px]">
+              365 days a year Open - Call Now
+            </p>
           </div>
 
-          <div class="flex items-center gap-1 mt-2 text-[#A9A9A9]">
-            <img src="./images/envelope.png" class="w-5 h-5">
-            support@medicalsaunas.com
+          <!-- Tech Support -->
+          <div>
+            <h4 class="font-bold text-[16px] mb-2">Tech Support</h4>
+
+            <div class="flex items-center gap-1 font-bold">
+              <img src="./images/call.png" class="w-5 h-5">
+              Call Us (818) 962-0774
+            </div>
+
+            <div class="flex items-center gap-1 mt-2 text-[#A9A9A9]">
+              <img src="./images/envelope.png" class="w-5 h-5">
+              support@medicalsaunas.com
+            </div>
+
+            <p class="text-[#A9A9A9] text-[13px] mt-2">
+              9AM - 5PM PST, Monday to Friday
+            </p>
           </div>
 
-          <p class="text-[#A9A9A9] text-[13px] mt-2">
-            9AM - 5PM PST, Monday to Friday
-          </p>
+        </div>
+
+      </div>
+
+
+      <!-- Bottom Bar -->
+      <div
+        class="border-t border-[#1e1e1e] mt-12 px-[15px] pt-5 pb-2.5 flex flex-col md:flex-row md:items-center md:justify-between  text-[12px] text-[#A9A9A9]">
+
+        <p>Copyright 2026 - MedicalSaunas® All Rights Reserved.</p>
+
+        <div class="flex flex-wrap gap-2.5 text-[12px] font-arial ">
+          <span>Terms of Use</span>
+          <span>|</span>
+          <span>Financing</span>
+          <span>|</span>
+          <span>Privacy Policy</span>
+          <span>|</span>
+          <span>Terms & Conditions</span>
+          <span>|</span>
+          <span>Sitemap</span>
         </div>
 
       </div>
 
     </div>
-
-
-    <!-- Bottom Bar -->
-    <div class="border-t border-[#1e1e1e] mt-12 px-[15px] pt-5 pb-2.5 flex flex-col md:flex-row md:items-center md:justify-between  text-[12px] text-[#A9A9A9]">
-
-      <p>Copyright 2026 - MedicalSaunas® All Rights Reserved.</p>
-
-      <div class="flex flex-wrap gap-2.5 text-[12px] font-arial ">
-        <span>Terms of Use</span>
-        <span>|</span>
-        <span>Financing</span>
-        <span>|</span>
-        <span>Privacy Policy</span>
-        <span>|</span>
-        <span>Terms & Conditions</span>
-        <span>|</span>
-        <span>Sitemap</span>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-  <!-- ================= ACCORDION SCRIPT ================= -->
-  <script>
-    function toggleAccordion(button) {
-      const content = button.nextElementSibling;
-      const icon = button.querySelector("svg");
-
-      if (content.style.maxHeight && content.style.maxHeight !== "0px") {
-        content.style.maxHeight = "0px";
-        icon.classList.remove("rotate-180");
-      } else {
-        content.style.maxHeight = content.scrollHeight + "px";
-        icon.classList.add("rotate-180");
-      }
-    }
-  </script>
-<!-- ================= IMAGE-SLIDER SCRIPT ================= -->
-  <script>
-  function changeImage(element) {
-    // Change main image
-    const mainImage = document.getElementById("mainImage");
-    mainImage.src = element.src;
-
-    // Remove active border from all thumbnails
-    document.querySelectorAll(".thumb").forEach(img => {
-      img.classList.remove("border-2", "border-[#889999]");
-      img.classList.add("border");
-    });
-
-    // Add active border to clicked thumbnail
-    element.classList.remove("border");
-    element.classList.add("border-2", "border-[#889999]");
-  }
-</script>
-<script src="./js/global.js"></script>
-</body>
-
-</html>
+  </section>

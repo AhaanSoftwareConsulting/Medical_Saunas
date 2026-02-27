@@ -36,7 +36,7 @@
         <div class="flex items-center gap-1">
           <a href="javascript:void(0)" onclick="openCart()"><img src="./images/cart.png" alt=""></a>
           <span
-            class="absolute top-10 min-[375px]:right-6 min-[430px]:right-12 md:top-2 md:right-10 bg-transparent text-white text-xs w-4 h-4 flex items-center justify-center rounded-full">0</span>
+            class="cart-count absolute top-10 min-[375px]:right-6 min-[430px]:right-12 md:top-2 md:right-10 bg-transparent text-white text-xs w-4 h-4 flex items-center justify-center rounded-full">0</span>
         </div>
       </div>
     </div>
@@ -155,8 +155,8 @@
     </div>
   </div>
 
-  <section class="px-[179px] mx-auto bg-[#1F5D8C] text-white text-xs sm:text-sm">
-    <div class=" grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[19px]">
+  <section class="px-6 md:px-10 xl:px-[179px] mx-auto bg-[#1F5D8C] text-white text-xs sm:text-sm">
+    <div class=" grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-[19px]">
 
       <!-- Item 1 -->
       <div class="flex items-center gap-3 px-4 py-2 border-r border-white/10">
@@ -202,15 +202,14 @@
     </div>
   </section>
 
-
-  <section class="bg-white py-10">
-    <div class="px-[100px] mx-auto ">
+<section class="bg-white py-10">
+    <div class="px-6 md:px-10 xl:px-[100px] mx-auto ">
 
       <!-- 2 Column Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12">
+      <div class="grid grid-cols-1 xl:grid-cols-12">
 
         <!-- ================= LEFT COLUMN (WIDER) ================= -->
-        <div class="lg:col-span-8">
+        <div class="xl:col-span-8">
 
           <!-- Product Heading -->
           <div class="mb-6 items-center ">
@@ -272,35 +271,35 @@
 
             <!-- Gallery Grid -->
             <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
-              <img src="./images/grid1.png" class="rounded-lg object-cover w-full h-60">
-              <img src="./images/grid2.png" class="rounded-lg object-cover w-full h-60">
-              <img src="./images/grid3.png" class="rounded-lg object-cover w-full h-60">
-              <img src="./images/grid4.png" class="rounded-lg object-cover w-full h-60">
-              <img src="./images/grid5.png" class="rounded-lg object-cover w-full h-60">
-              <img src="./images/grid6.png" class="rounded-lg object-cover w-full h-60">
+              <img src="./images/grid1.png" class="rounded-lg object-cover w-full h-full md:w-full md:h-60">
+              <img src="./images/grid2.png" class="rounded-lg object-cover w-full h-full md:w-full md:h-60">
+              <img src="./images/grid3.png" class="rounded-lg object-cover w-full h-full md:w-full md:h-60">
+              <img src="./images/grid4.png" class="rounded-lg object-cover w-full h-full md:w-full md:h-60">
+              <img src="./images/grid5.png" class="rounded-lg object-cover w-full h-full md:w-full md:h-60">
+              <img src="./images/grid6.png" class="rounded-lg object-cover w-full h-full md:w-full md:h-60">
             </div>
           </div>
 
         </div>
 
         <!-- ================= RIGHT COLUMN (NARROW) ================= -->
-        <div class="lg:col-span-4">
+        <div class="xl:col-span-4">
 
-          <div class="bg-white p-6  top-6">
+          <div class="bg-white p-0 lg:p-6  top-6">
 
             <!-- Title -->
-            <h2 class="text-[28px] font-bold text-black font-montserrat">
+            <h2 class="text-[28px] font-bold text-black font-montserrat lg:text-center">
               Medical Hot Spring 7™
             </h2>
 
             <!-- Rating -->
-            <div class="flex items-center gap-2 mt-2">
+            <div class="flex items-center gap-2 mt-2 lg:justify-center">
               <div class="text-[#0196DA] text-lg">★★★★★</div>
               <span class="text-lg text-[#0196DA] font-opensans">(1,224 Reviews)</span>
             </div>
 
             <!-- Price -->
-            <div class="mt-6 flex gap-0">
+            <div class="mt-6 flex gap-0 lg:justify-center">
               <div class=" justify-center items-center">
                 <p class="text-center text-base font-arial px-[30px] font-bold text-[#333333]">Retail</p>
                 <p class="text-center text-base font-arial  px-[23px] font-bold text-[#333333]">$36,999</p>
@@ -315,14 +314,10 @@
               </div>
             </div>
             <!-- Bird Logo -->
-            <img src="./images/Container.png" alt="" class="w-full py-2.5">
+            <img src="./images/Container.png" alt="" class="w-full py-2.5 justify-center">
 
             <!-- Buy Button -->
-            <button onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })"><img src="./images/button.png" alt="" class="w-full"></button>
+            <button class="lg:w-full lg:justify-center add-to-cart-btn" ><img src="./images/button.png" alt="" class="w-full"></button>
 
 
             <!-- Tick Benefits -->
@@ -429,15 +424,14 @@
       </div>
     </div>
   </section>
+<section class="w-full bg-white">
 
-  <section class="w-full bg-white">
-
-    <!-- ================= ACCORDION 1 ================= -->
+  <!-- ================= ACCORDION 1 ================= -->
     <div class="accordion-item">
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         DESIGNED FOR WELLNESS LIVING
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -446,7 +440,7 @@
       </button>
 
       <!-- Content -->
-      <div class="accordion-content overflow-hidden transition-all duration-500 mx-auto px-[50px] pt-10 pb-20">
+      <div class="accordion-content overflow-hidden transition-all duration-500 mx-auto px-2 md:px-10 xl:px-[50px] pt-10 pb-20">
         <div>
 
           <!-- ================= TOP PRODUCT IMAGES ================= -->
@@ -455,23 +449,23 @@
             <div></div>
 
             <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[70px] object-contain">
+              <img src="./images/image4.png" class="mx-auto md:h-[70px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[80px] object-contain">
+              <img src="./images/image4.png" class="mx-auto md:h-[80px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[100px] object-contain">
+              <img src="./images/image4.png" class="mx-auto md:h-[100px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[130px] object-contain">
+              <img src="./images/image4.png" class="mx-auto md:h-[130px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/image4.png" class="mx-auto h-[150px] object-contain">
+              <img src="./images/image4.png" class="mx-auto md:h-[150px] object-contain">
             </div>
 
           </div>
@@ -480,49 +474,29 @@
           <div class="grid grid-cols-6 gap-4 mb-6">
             <div></div>
 
-            <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
+            <button class="text-center add-to-cart-btn" >
+              <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
             </button>
 
-            <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
+            <button class="text-center add-to-cart-btn" >
+              <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
             </button>
 
-            <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
+            <button class="text-center add-to-cart-btn" >
+              <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
             </button>
 
-            <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
+            <button class="text-center add-to-cart-btn" >
+              <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
             </button>
 
-            <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-              <img src="./images/button.png" class="mx-auto h-[60px] object-contain">
+            <button class="text-center add-to-cart-btn" >
+              <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
             </button>
           </div>
 
           <!-- ================= TABLE ROWS ================= -->
-          <div class="space-y-[2px] text-[14px]">
+          <div class="space-y-[2px] text-[10px] md:text-[14px]">
 
             <!-- ROW -->
             <div class="grid grid-cols-6 bg-white py-3 px-4">
@@ -699,39 +673,39 @@
           </div>
 
           <!-- ================= BOTTOM BUY ROW ================= -->
-          <div class="grid grid-cols-6 gap-6 mt-6">
+          <div class="grid grid-cols-6 gap-6 md:mt-6">
             <div></div>
 
             <div class="text-center">
-              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto md:h-[64px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto md:h-[64px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto md:h-[64px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto md:h-[64px] object-contain">
             </div>
 
             <div class="text-center">
-              <img src="./images/button.png" class="mx-auto h-[64p x] object-contain">
+              <img src="./images/button.png" class="mx-auto md:h-[64px] object-contain">
             </div>
           </div>
 
         </div>
       </div>
     </div>
-    <!-- ================= ACCORDION 2 ================= -->
+  <!-- ================= ACCORDION 2 ================= -->
     <div class="accordion-item">
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         THE INDUSTRY’S FIRST PROFESSIONAL HOT & COLD THERAPY TUB FOR YOUR HOME
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -742,7 +716,7 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class=" mx-auto px-[50px] pt-[30px] pb-20 grid md:grid-cols-2 gap-[60px] items-start">
+        <div class=" mx-auto px-6 md:px-10 py-10 gap-8 xl:px-[50px] xl:pt-[30px] xl:pb-20 grid md:grid-cols-2 xl:gap-[60px] items-start">
 
           <!-- LEFT TEXT -->
           <div class="text-gray-700 text-[16px] leading-[26px] space-y-4 font-opensans font-medium">
@@ -773,12 +747,12 @@
         </div>
       </div>
     </div>
-    <!-- ================= ACCORDION 3 ================= -->
+  <!-- ================= ACCORDION 3 ================= -->
     <div class="accordion-item">
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         THE INDUSTRY’S FIRST PROFESSIONAL HOT & COLD THERAPY TUB FOR YOUR HOME
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -789,7 +763,7 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class=" mx-auto px-[50px] pt-[30px] pb-20 grid md:grid-cols-2 gap-[60px] items-start">
+        <div class=" mx-auto px-6 md:px-10 py-10 gap-8 xl:px-[50px] xl:pt-[30px] xl:pb-20 grid md:grid-cols-2 xl:gap-[60px] items-start">
           <!-- LEFT IMAGE -->
           <div>
             <img src="./images/acrdn2.png" class="w-full h-full object-cover rounded" alt="Hot & Cold Therapy Tub">
@@ -819,12 +793,12 @@
         </div>
       </div>
     </div>
-    <!-- ================= ACCORDION 4 ================= -->
+  <!-- ================= ACCORDION 4 ================= -->
     <div class="accordion-item">
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         NEXT-GEN THERAPY TECHNOLOGY
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -833,44 +807,44 @@
       </button>
 
       <!-- Content -->
-      <div class="accordion-content overflow-hidden transition-all duration-500 px-[91.5px] pt-[60px] pb-20">
+      <div class="accordion-content overflow-hidden transition-all duration-500 px-6 md:px-10 py-10 xl:px-[91.5px] xl:pt-[60px] pb-20">
 
-        <div class=" mx-auto  grid md:grid-cols-3 gap-[126px] items-start">
+        <div class="mx-auto  gap-8  grid md:grid-cols-3 xl:gap-[126px] items-start">
           <div class="flex flex-col items-center justify-center space-y-4 text-center">
             <img src="./images/iconbox1.png" alt="" class="block mx-auto">
-            <p class="text-[22px] font-bold font-arial leading-relaxed">SMART DIGITAL CONTROLS</p>
-            <p class="text-base font-arial leading-relaxed">Precise temperature adjustment with an easy-to-use display
+            <p class="text-base lg:text-[22px] font-bold font-arial leading-relaxed">SMART DIGITAL CONTROLS</p>
+            <p class="text-sm lg:text-base font-arial leading-relaxed">Precise temperature adjustment with an easy-to-use display
               panel.</p>
           </div>
           <div class="flex flex-col items-center justify-center space-y-4 text-center">
             <img src="./images/iconbox2.png" alt="" class="block mx-auto">
-            <p class="text-[22px] font-bold font-arial leading-relaxed">RAPID HEAT & COOL SYSTEM</p>
-            <p class="text-base font-arial leading-relaxed">Quickly reaches desired hot or cold temperatures for
+            <p class="text-base lg:text-[22px] font-bold font-arial leading-relaxed">RAPID HEAT & COOL SYSTEM</p>
+            <p class="text-sm lg:text-base font-arial leading-relaxed">Quickly reaches desired hot or cold temperatures for
               efficient therapy sessions.</p>
           </div>
           <div class="flex flex-col items-center justify-center space-y-4 text-center">
             <img src="./images/iconbox3.png" alt="" class="block mx-auto">
-            <p class="text-[22px] font-bold font-arial leading-relaxed">DURABLE MEDICAL-GRADE MATERIALS</p>
-            <p class="text-base font-arial leading-relaxed">Built with high-quality, long-lasting, and hygienic
+            <p class="text-base lg:text-[22px] font-bold font-arial leading-relaxed">DURABLE MEDICAL-GRADE MATERIALS</p>
+            <p class="text-sm lg:text-base font-arial leading-relaxed">Built with high-quality, long-lasting, and hygienic
               components.</p>
           </div>
         </div>
-        <div class="mt-[61px] mx-auto  grid md:grid-cols-3 gap-[126px] items-start">
+        <div class="mt-8 xl:mt-[61px] mx-auto   gap-8  grid md:grid-cols-3 xl:gap-[126px] items-start">
           <div class="flex flex-col items-center justify-center space-y-4 text-center">
             <img src="./images/iconbox4.png" alt="" class="block mx-auto">
-            <p class="text-[22px] font-bold font-arial leading-relaxed ">BUILT-IN FILTRATION SYSTEM</p>
-            <p class="text-base font-arial leading-relaxed">Advanced water filtration for clean and safe therapy
+            <p class="text-base lg:text-[22px] font-bold font-arial leading-relaxed ">BUILT-IN FILTRATION SYSTEM</p>
+            <p class="text-sm lg:text-base font-arial leading-relaxed">Advanced water filtration for clean and safe therapy
               sessions.</p>
           </div>
           <div class="flex flex-col items-center justify-center space-y-4 text-center">
             <img src="./images/iconbox5.png" alt="" class="block mx-auto">
-            <p class="text-[22px] font-bold font-arial leading-relaxed ">DUAL TEMPERATURE MODE</p>
-            <p class="text-base font-arial leading-relaxed">Switch easily between hot and cold therapy in one unit.</p>
+            <p class="text-base lg:text-[22px] font-bold font-arial leading-relaxed ">DUAL TEMPERATURE MODE</p>
+            <p class="text-sm lg:text-base font-arial leading-relaxed">Switch easily between hot and cold therapy in one unit.</p>
           </div>
           <div class="flex flex-col items-center justify-center space-y-4 text-center">
             <img src="./images/iconbox6.png" alt="" class="block mx-auto">
-            <p class="text-[22px] font-bold font-arial leading-relaxed ">SAFETY LOCK & AUTO SHUT-OFF</p>
-            <p class="text-base font-arial leading-relaxed">Enhanced protection with automatic safety features.</p>
+            <p class="text-base lg:text-[22px] font-bold font-arial leading-relaxed ">SAFETY LOCK & AUTO SHUT-OFF</p>
+            <p class="text-sm lg:text-base font-arial leading-relaxed">Enhanced protection with automatic safety features.</p>
           </div>
         </div>
       </div>
@@ -880,7 +854,7 @@
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         ADVANCED TEMPERATURE CONTROL SYSTEM
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -891,10 +865,10 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class=" mx-auto px-[50px] pt-[30px] pb-20 grid md:grid-cols-2 gap-[60px] items-start">
+        <div class=" mx-auto px-6 md:px-10 py-10 gap-8 xl:px-[50px] xl:pt-[30px] xl:pb-20 grid md:grid-cols-2 xl:gap-[60px] items-start">
 
           <!-- LEFT TEXT -->
-          <div class="text-gray-700 text-[16x] leading-[26x] py-[125px] font-opensans font-medium">
+          <div class="text-gray-700 text-[16x] leading-[26x] lg:py-[125px] font-opensans font-medium">
             <p>
               Our advanced temperature control system allows you to precisely adjust both hot and cold settings with
               clinical accuracy. The intelligent thermostat continuously monitors water temperature and maintains
@@ -918,7 +892,7 @@
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         HIGH-PERFORMANCE FILTRATION SYSTEM
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -929,14 +903,14 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class=" mx-auto px-[50px] pt-[30px] pb-20 grid md:grid-cols-2 gap-[60px] items-start">
+        <div class=" mx-auto px-6 md:px-10 py-10 gap-8 xl:px-[50px] xl:pt-[30px] xl:pb-20 grid md:grid-cols-2 xl:gap-[60px] items-start">
           <!-- LEFT IMAGE -->
           <div>
             <img src="./images/acrdn4.png" class="w-full h-full object-cover rounded" alt="Hot & Cold Therapy Tub">
           </div>
 
           <!--RIGHT TEXT -->
-          <div class="text-gray-700 text-[16x] leading-[26x] py-[125px] font-opensans font-medium">
+          <div class="text-gray-700 text-[16x] leading-[26x] lg:py-[125px] font-opensans font-medium">
             <p>
               Clean water is essential for safe and effective therapy. Our integrated multi-layer filtration system
               continuously circulates and purifies the water, removing impurities and maintaining hygiene standards.
@@ -956,7 +930,7 @@
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         MEDICAL-GRADE INSULATED SHELL
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -967,10 +941,10 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class=" mx-auto px-[50px] pt-[30px] pb-20 grid md:grid-cols-2 gap-[60px] items-start">
+        <div class=" mx-auto px-6 md:px-10 py-10 gap-8 xl:px-[50px] xl:pt-[30px] xl:pb-20 grid md:grid-cols-2 xl:gap-[60px] items-start">
 
           <!-- LEFT TEXT -->
-          <div class="text-gray-700 text-[16x] leading-[26x] py-[125px] font-opensans font-medium">
+          <div class="text-gray-700 text-[16x] leading-[26x] xl:py-[125px] font-opensans font-medium">
             <p>
               The tub is constructed with high-density, medical-grade materials engineered for durability and thermal
               efficiency. Advanced insulation technology helps maintain stable temperatures while reducing energy
@@ -993,7 +967,7 @@
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         RAPID COOLING & HEATING MECHANISM
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -1004,14 +978,14 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class=" mx-auto px-[50px] pt-[30px] pb-20 grid md:grid-cols-2 gap-[60px] items-start">
+        <div class=" mx-auto px-6 md:px-10 py-10 gap-8 xl:px-[50px] xl:pt-[30px] xl:pb-20 grid md:grid-cols-2 xl:gap-[60px] items-start">
           <!-- LEFT IMAGE -->
           <div>
             <img src="./images/acrdn6.png" class="w-full h-full object-cover rounded" alt="Hot & Cold Therapy Tub">
           </div>
 
           <!--RIGHT TEXT -->
-          <div class="text-gray-700 text-[16px] leading-[26px] py-[80px] font-opensans font-medium">
+          <div class="text-gray-700 text-[16px] leading-[26px] xl:py-[80px] font-opensans font-medium">
             <p>
               The Rapid Cooling & Heating Mechanism is engineered to deliver precise temperature changes quickly and
               consistently, allowing users to begin their therapy session without long wait times. Powered by a
@@ -1036,7 +1010,7 @@
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         CORE MEDICAL BENEFITS OF A HOT & COLD CONTRAST THERAPY TUB
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -1047,7 +1021,7 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class=" mx-auto px-[213px] pt-[60px] pb-20 items-start">
+        <div class="mx-auto px-6 md:px-10 py-10  xl:px-[213px] xl:pt-[60px] xl:pb-20 items-start">
           <!-- LEFT IMAGE -->
           <div>
             <img src="./images/therapy.png" class="w-full h-full" alt="Hot & Cold Therapy Tub">
@@ -1060,7 +1034,7 @@
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         REAL RESULTS. REAL REVIEWS.
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -1071,7 +1045,7 @@
       <!-- Content -->
       <div class="accordion-content overflow-hidden transition-all duration-500">
 
-        <div class="mx-auto px-[50px] pt-5 pb-20">
+        <div class="mx-auto px-6 md:px-10 pb-5  xl:px-[50px] pt-5 xl:pb-20">
 
           <!-- Heading -->
           <div class="mb-8">
@@ -1201,7 +1175,7 @@
 
       <!-- Header -->
       <button onclick="toggleAccordion(this)"
-        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide py-[12px] px-[50px] flex justify-between items-center">
+        class="w-full bg-[#39B54A] font-semibold text-white font-arial text-sm md:text-base tracking-wide px-6 md:px-10 py-2 xl:py-[12px] xl:px-[50px] flex justify-between items-center">
         DESIGNED FOR WELLNESS LIVING
         <svg class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor"
           stroke-width="3" viewBox="0 0 24 24">
@@ -1210,9 +1184,9 @@
       </button>
 
       <!-- Content -->
-      <div class="accordion-content overflow-hidden transition-all duration-500 mx-auto px-[50px] pt-[41px] pb-20">
+      <div class="accordion-content overflow-hidden transition-all duration-500 mx-auto px-6 md:px-10 py-5 xl:px-[50px] xl:pt-[41px] xl:pb-20">
 
-        <div class="grid grid-cols-2 gap-[26px]">
+        <div class="grid grid-cols-2 gap-4 xl:gap-[26px]">
           <img src="./images/g1.png" class=" object-cover w-full h-full">
           <img src="./images/g2.png" class=" object-cover w-full h-full">
           <img src="./images/g3.png" class=" object-cover w-full h-full">
@@ -1222,91 +1196,68 @@
         </div>
       </div>
     </div>
-
-  </section>
-  <!-- ================= GALLERY SECTION ================= -->
-  <section class=" mx-auto px-[50px] pt-[30px] pb-20 items-start">
+    <!-- ================= GALLERY SECTION ================= -->
+  <section class=" mx-auto px-6 md:px-10 py-8 xl:px-[50px] xl:pt-[30px] xl:pb-20 items-start">
     <!-- ================= TOP PRODUCT IMAGES ================= -->
-    <div class="grid grid-cols-5 items-end gap-12 mb-6">
+    <div class="grid grid-cols-5 items-end gap-6 xl:gap-12 mb-6">
 
       <div class="text-center">
-        <img src="./images/image4.png" class="mx-auto h-[70px] object-contain">
+        <img src="./images/image4.png" class="mx-auto md:h-[70px] object-contain">
       </div>
 
       <div class="text-center">
-        <img src="./images/image4.png" class="mx-auto h-[80px] object-contain">
+        <img src="./images/image4.png" class="mx-auto md:h-[80px] object-contain">
       </div>
 
       <div class="text-center">
-        <img src="./images/image4.png" class="mx-auto h-[100px] object-contain">
+        <img src="./images/image4.png" class="mx-auto md:h-[100px] object-contain">
       </div>
 
       <div class="text-center">
-        <img src="./images/image4.png" class="mx-auto h-[130px] object-contain">
+        <img src="./images/image4.png" class="mx-auto md:h-[130px] object-contain">
       </div>
 
       <div class="text-center">
-        <img src="./images/image4.png" class="mx-auto h-[150px] object-contain">
+        <img src="./images/image4.png" class="mx-auto md:h-[150px] object-contain">
       </div>
 
     </div>
 
     <!-- ================= BUY NOW ROW ================= -->
-    <div class="grid grid-cols-5 gap-[22px] mb-6">
+    <div class="grid grid-cols-5 gap-8 xl:gap-[22px] mb-6">
 
 
-      <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      <button class="text-center add-to-cart-btn" >
+        <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
       </button>
 
-      <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      <button class="text-center add-to-cart-btn" >
+        <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
       </button>
 
-      <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      <button class="text-center add-to-cart-btn" >
+        <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
       </button>
 
-      <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      <button class="text-center add-to-cart-btn" >
+        <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
       </button>
 
-      <button class="text-center" onclick="addToCart({
-        title: Medical-Hot-Spring,
-        price: 18599,
-        image: './images/image4.png'
-      })">
-        <img src="./images/button.png" class="mx-auto h-[60p x] object-contain">
+      <button class="text-center add-to-cart-btn" >
+        <img src="./images/button.png" class="mx-auto md:h-[60px] object-contain">
       </button>
     </div>
   </section>
-
   <!-- ================= NEWSLETTER + FOOTER ================= -->
   <section class="bg-black text-white">
 
     <!-- ================= NEWSLETTER ================= -->
 
-    <div class=" mx-auto px-6 lg:px-[50px] pt-[30px] ">
+    <div class=" mx-auto px-6 md:px-10 lg:px-[50px] lg:pt-[30px] ">
       <div
-        class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-[30px] border-b border-[#4080C5]">
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-4 lg:pb-[30px] border-b border-[#4080C5]">
         <!-- Newsletter Text -->
-        <p class="text-xl font-arial font-bold leading-[28px] text-[#545454] px-[50px]">
+        <p class="text-sm lg:text-xl font-arial font-bold leading-[28px] text-[#545454] px-0 md:px-6 xl:px-[50px]">
           Be the first to know about new products, exciting upgrades<br />
           and promotions.
         </p>
@@ -1326,28 +1277,28 @@
 
 
     <!-- ================= FOOTER ================= -->
-    <div class="mx-auto px-6 lg:px-[50px] py-20">
+    <div class="mx-auto px-6 md:px-10 xl:px-[50px] py-20">
 
       <!-- 6 Column Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-[20px] mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-6 gap-[20px] mx-auto">
 
         <!-- Column 1 -->
         <div class="text-center lg:text-left">
-          <img src="./images/logo.png" class="w-[277px] mx-auto lg:mx-0 mb-6" alt="MedicalSaunas">
+          <img src="./images/logo.png" class="w-[277px] mx-0 mb-6" alt="MedicalSaunas">
 
           <!-- Social Icons -->
-          <div class="flex justify-center lg:justify-start gap-3 mb-6">
+          <div class="flex justify-start gap-3 mb-6">
             <img src="./images/cam.jpg" class="w-10 h-10" />
             <img src="./images/utube.png" class="w-10 h-10" />
             <img src="./images/fb.jpg" class="w-8 h-8" />
             <img src="./images/tik.png" class="w-10 h-10" />
           </div>
 
-          <p class="font-bold text-[16px] leading-[23px]">
+          <p class="font-bold text-[16px] leading-[23px] text-start">
             MedicalSaunas.com
           </p>
 
-          <p class="text-[#A9A9A9] text-[12px] leading-[17px] mt-2">
+          <p class="text-[#A9A9A9] text-[12px] leading-[17px] mt-2 text-start">
             24971 Avenue Stanford, Unit B<br>
             Santa Clarita, CA 91355
           </p>
@@ -1476,6 +1427,8 @@
     </div>
   </section>
 
+</section>
+
 
   <!-- ================= MOBILE-MENU SCRIPT ================= -->
   <script>
@@ -1536,6 +1489,17 @@
     }
   </script>
   <script src="./js/global.js"></script>
+  <script>
+    document.querySelector(".add-to-cart-btn")
+  .addEventListener("click", () => {
+    addToCart({
+      id: 4,
+      title: "Medical Hot Spring",
+      price: 18599,
+      image: "./images/image4.png"
+    });
+});
+  </script>
 </body>
 
 </html>
